@@ -275,7 +275,7 @@ img[src$="instagram.svg"]:not(.menu-card img) { filter: invert(1); }
 @media (max-width: 639px) { #poredjenje { --hm: 2; } #poredjenje .bk-cmp__vis { --p-h: 360px; } #poredjenje .bk-cmp__row { padding-block: 16px; } }
 
 /* ---------- bees (bees.js): a clipped layer over the section, never in the way of a click */
-.bk-bees { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.bk-bees { position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; z-index: 3 !important; pointer-events: none; overflow: hidden; margin: 0 !important; }
 .bk-bee { position: absolute; left: 0; top: 0; width: 34px; height: 27px; will-change: transform; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .35)); }
 .bk-bee svg { display: block; overflow: visible; }
 .bk-bee__w { transform-box: fill-box; transform-origin: 50% 100%; }
