@@ -229,3 +229,10 @@ img[src$="instagram.svg"]:not(.menu-card img) { filter: invert(1); }
 
 /* ---------- the phone bar stays shown, never slides */
 .actionbar { transition: none !important; }
+/* the sections pad a fixed 64px for the bar: env(safe-area-inset-bottom) changes on iPhone while the browser
+   toolbar slides, and in --bar it resized every section, so the page jumped on each change of direction;
+   only the bar itself grows into the home-indicator area */
+@media (max-width: 639px) {
+  :root:has(> body > nav.actionbar) { --bar: 64px; }
+  .actionbar { height: auto; min-height: 64px; }
+}
