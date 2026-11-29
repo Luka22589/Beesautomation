@@ -248,3 +248,28 @@ img[src$="instagram.svg"]:not(.menu-card img) { filter: invert(1); }
   #pitanja .bk-side-vis { display: none; }
   #podesavanje .panel { --p-h: 236px; }
 }
+
+/* ---------- smooth jumps from the menu and buttons to a section */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* ---------- reveal: a section's parts rise in as they reach the screen (reveal.js) */
+.bk-rv { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.bk-rv.is-in { opacity: 1; transform: none; }
+
+/* ---------- comparison: one bordered table, a row line under each job, a cross and a tick */
+#poredjenje .bk-cmp { margin-top: var(--s-6); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg, 18px); padding: 0 var(--s-6); }
+#poredjenje .bk-cmp__row { padding-block: 14px; border-top: 1px solid var(--line); align-items: center; }
+#poredjenje .bk-cmp__head { border-top: 0; padding-block: 16px 12px; font-size: var(--t-small); text-transform: none; }
+#poredjenje .bk-cmp__head .bk-cmp__pair > :first-child { color: var(--muted); }
+#poredjenje .bk-cmp__head .bk-cmp__bot { color: var(--p-accent); font-weight: 600; }
+#poredjenje .bk-cmp__row:not(.bk-cmp__head) .bk-cmp__pair > [role="cell"] { display: flex; gap: 10px; align-items: baseline; }
+#poredjenje .bk-cmp__row:not(.bk-cmp__head) .bk-cmp__pair > [role="cell"]:first-child { color: var(--muted); }
+#poredjenje .bk-cmp__row:not(.bk-cmp__head) .bk-cmp__pair > [role="cell"]:first-child::before { content: "✕"; color: #8a5a55; font-size: .85em; flex: none; }
+#poredjenje .bk-cmp__row:not(.bk-cmp__head) .bk-cmp__pair > [role="cell"]:last-child { color: var(--ink); font-weight: 500; }
+#poredjenje .bk-cmp__row:not(.bk-cmp__head) .bk-cmp__pair > [role="cell"]:last-child::before { content: "✓"; color: var(--p-accent); font-weight: 700; flex: none; }
+@media (max-width: 639px) {
+  #poredjenje .bk-cmp { padding: 0 var(--s-4); }
+  #poredjenje .bk-cmp__row { row-gap: 6px; }
+  #poredjenje .bk-cmp__row > [role="rowheader"] { font-size: var(--t-small); color: var(--muted); }
+}
+@media (max-width: 639px) { #poredjenje { --hm: 2; } #poredjenje .bk-cmp__vis { --p-h: 360px; } #poredjenje .bk-cmp__row { padding-block: 16px; } }
