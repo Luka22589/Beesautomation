@@ -551,6 +551,11 @@
   </div>
 </footer>
 
+<nav class="actionbar" aria-label="Quick actions" data-bar="always">
+  <a class="btn btn--primary" href="https://ig.me/m/bees.automate">Try the bot<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+</nav>
+<script>/* the bar stays put: no slide in and out (it jumped with iPhone Chrome's toolbar) */(function(){var b=document.querySelector('body>nav.actionbar');new MutationObserver(function(){if(b.dataset.bar!=='always'){b.dataset.bar='always';b.inert=false}}).observe(b,{attributes:true,attributeFilter:['data-bar']})})()</script>
+
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>

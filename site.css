@@ -227,10 +227,5 @@ img[src$="instagram.svg"]:not(.menu-card img) { filter: invert(1); }
   main > :is(.hero, .section--hero) { min-height: var(--sh, 100svh); }
 }
 
-/* ---------- phone header without the fixed bottom bar (it jumped with iPhone Chrome's own toolbar):
-   the main action sits in the fixed header instead, beside the menu button */
-@media (max-width: 639px) {
-  .nav:not(.is-open) .nav__actions .btn { padding-inline: 12px; font-size: 13px; }
-  .nav:not(.is-open) .nav__actions .btn .m-arrow { display: none; }
-  .nav__bar { gap: var(--s-3); }
-}
+/* ---------- the phone bar stays shown, never slides */
+.actionbar { transition: none !important; }
