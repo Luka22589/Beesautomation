@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BEES Automate: an Instagram booking bot for salons</title>
+<meta name="description" content="The bot answers clients in Instagram DMs, offers free slots, adds bookings to Google Calendar and alerts you on Telegram.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BEES Automate: an Instagram booking bot">
+<meta property="og:description" content="Clients book in Instagram DMs, and the booking lands in your calendar.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="alternate" hreflang="sr" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<!-- <link rel="canonical" href="https://beesautomate.com/en.html"> (once the domain is live) -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
+  --p-accent: #dafa9c; --p-accent-ink: #0f0f0f; --p-action: #dafa9c; --p-action-ink: #0f0f0f;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #5f5f5f;
+  --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/integrations/fragment.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/calendar/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<!-- type: software (AI booking bot for salons; site-kind software)
+     deal: hero centred, nav nav-cards, close close-word, footer footer-columns, rhythm dark-band, buttons arrow,
+     mark initial, ground sky, palette soot-pale-lime (near-black ground, lime accent: a bee's yellow-green on black),
+     type geist, effect gradient-mesh in the hero frame, card ground grain-gradient
+     moments: iris-opens on #kalendar (the one ground change: the barber's calendar on the light band)
+     plan: hero 1 · #gubitak calculator 1 · #funkcije 2x2 2 · #kalendar app-frame 1 (inverse, iris) ·
+           #poredjenje comparison 1 · #za-koga photo strip 1 · #podesavanje steps 1 · #cene pricing 1 ·
+           #pitanja faq 1 · footer.closing 1 -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">B</span>BEES Automate</a>
+    <nav class="nav__links" aria-label="Main menu">
+      <div class="nav__item">
+        <a class="nav__link" href="#funkcije">Bot <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="#funkcije">
+              <div class="panel menu-ic"><img class="ic ic-40 ic-ink" src="assets/icons/instagram.svg" alt="" width="40" height="40"></div>
+              <span class="t-card">Replies in DMs</span>
+              <span class="t-small muted">Prices, opening hours and free slots</span>
+            </a>
+            <a class="menu-card span-4" href="#kalendar">
+              <div class="panel menu-ic"><img class="ic ic-40" src="assets/icons/google-calendar.svg" alt="" width="37" height="40"></div>
+              <span class="t-card">Bookings in your calendar</span>
+              <span class="t-small muted">Every booking added to Google Calendar</span>
+            </a>
+            <a class="menu-card span-4" href="#podesavanje">
+              <div class="panel menu-ic"><img class="ic ic-40" src="assets/icons/telegram.svg" alt="" width="40" height="40"></div>
+              <span class="t-card">Alerts on Telegram</span>
+              <span class="t-small muted">New, moved and cancelled bookings</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#za-koga">Who it's for</a></div>
+      <div class="nav__item"><a class="nav__link" href="#cene">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pitanja">Questions</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html" hreflang="sr" lang="sr">Srpski</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://ig.me/m/bees.automate">Try the bot<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#podesavanje"><span>Live in 5 days</span><span class="muted">See the steps</span></a>
+        <h1 id="hero-h">The Instagram bot that books clients</h1>
+        <p class="hero__lead">A client sends you a DM, the bot offers free slots, adds the booking to Google Calendar and alerts you on Telegram. For barbers and salons.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://ig.me/m/bees.automate">Try the bot<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#cene">See pricing</a></div>
+      </div>
+      <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="7" role="img" aria-label="A client books a haircut in an Instagram DM, the booking appears in Google Calendar and the barber gets a Telegram alert">
+        <div class="ly-piece d-win d-win--dark bk-win" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>Instagram</b> · Marko Marković</span><span class="sp"></span><span>Google Calendar · Telegram</span></div>
+          <div class="d-win__body bk-body" data-ly-steps="900">
+            <div class="bk-pane bk-ig">
+              <div class="bk-head"><img src="assets/icons/instagram.svg" alt="" width="16" height="16">Messages</div>
+              <div class="d-chat">
+                <div class="d-msg d-msg--me">Hi, any slot tomorrow after 5pm?</div>
+                <div class="d-msg d-msg--bot" data-step>Hi Marko! I have 17:30 or 18:15. Which works for you?</div>
+                <div class="d-msg d-msg--me" data-step>17:30</div>
+                <div class="d-msg d-msg--bot" data-step>Booked ✅ Tomorrow at 17:30. See you!</div>
+              </div>
+            </div>
+            <div class="bk-pane bk-cal">
+              <div class="bk-head"><img src="assets/icons/google-calendar.svg" alt="" width="15" height="16">Tomorrow, Thursday</div>
+              <ul class="bk-slots">
+                <li><time>16:00</time><span class="bk-ev">Luka J. · Haircut and beard</span></li>
+                <li><time>16:45</time><span class="bk-ev">Stefan P. · Fade</span></li>
+                <li><time>17:30</time><span class="bk-ev bk-ev--new" data-step>Marko Marković · Haircut</span></li>
+                <li><time>18:15</time><span class="bk-free">Free</span></li>
+              </ul>
+            </div>
+            <div class="bk-pane bk-tg">
+              <div class="bk-head"><img src="assets/icons/telegram.svg" alt="" width="16" height="16">Bees bot</div>
+              <div class="bk-note">New booking<br><b>Stefan P.</b> · tomorrow 16:45<small>13:02</small></div>
+              <div class="bk-note bk-note--new" data-step>📅 New booking<br><b>Marko Marković</b> (@marko.m) · tomorrow 17:30 · Haircut<small>14:18</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="gubitak" aria-labelledby="gubitak-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="gubitak-h">How many bookings you lose in Instagram DMs. <span class="muted">Enter your own numbers.</span></h2>
+      </div>
+      <div class="grid bk-calc" data-calc>
+        <div class="card span-6 bk-calc__form" role="group" aria-label="Calculator inputs">
+          <div class="field"><label for="c-missed">Messages you don't answer in time, per day</label>
+            <input id="c-missed" type="text" inputmode="numeric" value="3" autocomplete="off"></div>
+          <div class="field"><label for="c-share">Share that would book, in percent</label>
+            <input id="c-share" type="text" inputmode="numeric" value="50" autocomplete="off"></div>
+          <div class="field"><label for="c-price">Service price in euros</label>
+            <input id="c-price" type="text" inputmode="numeric" value="10" autocomplete="off"></div>
+          <div class="field"><label for="c-days">Working days a month</label>
+            <input id="c-days" type="text" inputmode="numeric" value="26" autocomplete="off"></div>
+          <p class="bk-calc__how muted">Messages a day × share × price × working days. Change any number and the result updates at once.</p>
+        </div>
+        <div class="card span-6 bk-calc__out">
+          <h3>Lost every month</h3>
+          <p>That is <output id="c-clients">39</output> clients a month who go to whoever answered faster. <a class="link" href="#cene">See the plans</a></p>
+              <div class="ui ui-panel bk-res">
+            <div class="ui-head"><div class="ui-title">Monthly</div><span class="ui-spacer"></span><span class="ui-meta">EUR</span></div>
+            <p class="bk-calc__sum" aria-live="polite"><output id="c-sum" for="c-missed c-share c-price c-days">390&nbsp;€</output></p>
+            <div class="bk-bars" aria-hidden="true">
+              <div class="bk-bar"><span>Lost</span><i id="c-bar-loss"></i></div>
+              <div class="bk-bar bk-bar--pro"><span>Pro Solo, 119&nbsp;€</span><i id="c-bar-pro"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="funkcije" aria-labelledby="funkcije-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="funkcije-h">The bot answers while you work. <span class="muted">Four jobs you stop doing by hand.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row span-6">
+            <h3>Replies in any language</h3>
+            <p>Prices, opening hours and free slots in seconds, even at midnight.</p>
+            <div class="panel panel--flush" data-fx="grain-gradient" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-seed="21" data-fx-params='{"drift":0,"grainMotion":0}'>
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:56px;--ay-sm:24px" data-ui-loop>
+                <div class="ui ui-panel ui-chat" data-ui="chat">
+                  <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Your salon</div><span class="ui-chat__online">Online</span><span class="ui-spacer"></span></div>
+                  <div class="ui-chat__body">
+                    <div class="ui-chat__day">Today, 23:41</div>
+                    <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">Hi, how much is a fade?</span></div>
+                    <div class="ui-msg ui-msg--bot" data-chat-a>
+                      <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                      <span class="ui-msg__col">
+                        <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="ui-chat__answer">A fade is <b>1,500 RSD</b>. I have 11:00 or 14:30 tomorrow, which one works?</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="ui-chat__input"><span class="ui-chat__ph">Message</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row span-6">
+            <h3>Moves and cancels bookings</h3>
+            <p>A client writes that Friday doesn't work, the bot finds a new slot and changes it in the calendar.</p>
+            <div class="panel panel--flush" data-fx="grain-gradient" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-seed="34" data-fx-params='{"drift":0,"grainMotion":0}'>
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:32px;--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-note__ico"><img src="assets/icons/telegram.svg" alt="" width="16" height="16"></span><span class="ui-note__text"><span class="ui-note__title">Booking moved<time>now</time></span><span class="ui-note__body">Ana R. · Fri 15:00 to Sat 11:00</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><img src="assets/icons/telegram.svg" alt="" width="16" height="16"></span><span class="ui-note__text"><span class="ui-note__title">Booking cancelled<time>9 min</time></span><span class="ui-note__body">Jovan M. · Thu 18:00, slot is free</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><img src="assets/icons/telegram.svg" alt="" width="16" height="16"></span><span class="ui-note__text"><span class="ui-note__title">New booking<time>24 min</time></span><span class="ui-note__body">Marko M. · tomorrow 17:30, haircut</span></span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-6">
+          <h3>Remembers clients who don't show up</h3>
+          <p>After each booking it asks you on Telegram whether the client came. A no-show gets a mark in the calendar.</p>
+          <div class="panel panel--flush" data-fx="grain-gradient" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-seed="47" data-fx-params='{"drift":0,"grainMotion":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:32px;--ay:56px;--ay-sm:24px">
+              <div class="ui ui-panel bk-tgcard">
+                <div class="ui-head"><img src="assets/icons/telegram.svg" alt="" width="18" height="18"><div class="ui-title">Bees bot</div><span class="ui-spacer"></span><span class="ui-meta">18:05</span></div>
+                <p class="bk-tgcard__q">Did the client come?<br><b>Marko Marković</b> · today 17:30</p>
+                <div class="bk-tgcard__btns"><span>Came</span><span>Didn't come</span></div>
+                <p class="bk-tgcard__tag">Next booking in the calendar: <b>NO-SHOW x1 · Marko Marković</b></p>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row span-6">
+          <h3>Sends you the schedule every morning</h3>
+          <p>At 8:00 the day's bookings arrive on Telegram, with names and services.</p>
+          <div class="panel panel--flush" data-fx="grain-gradient" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-seed="58" data-fx-params='{"drift":0,"grainMotion":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:32px;--ay:56px;--ay-sm:24px">
+              <div class="ui ui-panel ui-checks" data-ui="checklist">
+                <div class="ui-checks__head"><div class="ui-title">Today, Tuesday</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 6</div></div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.33"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">09:00 · Nikola S. · Haircut</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">10:00 · Ivan D. · Beard</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">11:30 · Filip T. · Fade</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">14:00 · Dušan K. · Haircut and beard</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">16:15 · Petar V. · Haircut</span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="kalendar" aria-labelledby="kalendar-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="kalendar-h" class="span-5">Every booking in your Google Calendar</h2>
+        <p class="span-6 start-7 muted">The bot adds each booking with the client's name and service. Every new, moved or cancelled booking sends you a Telegram message.</p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Today's bookings next to a month calendar with marked days" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="New" data-work="Adding" data-done="In calendar">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb"><img src="assets/icons/telegram.svg" alt="" width="14" height="14">Bees bot <i>/</i> <b>Bookings</b></span>
+              <span class="ui-spacer"></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on">Today<em>7</em></span>
+                <span class="ui-win__nav">Tomorrow<em>5</em></span>
+                <span class="ui-win__nav">Cancelled<em>1</em></span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Client</span><span>Service</span><span>Status</span><span>Time</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">MM</span><span class="ui-win__who">Marko Marković</span><span class="ui-win__sub">Haircut · tomorrow</span><span class="ui-win__st" data-st>New</span><span class="ui-win__age">17:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">AR</span><span class="ui-win__who">Ana R.</span><span class="ui-win__sub">Moved to Saturday</span><span class="ui-win__st" data-st>New</span><span class="ui-win__age">11:00</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">NS</span><span class="ui-win__who">Nikola S.</span><span class="ui-win__sub">Haircut</span><span class="ui-win__st is-done" data-st>In calendar</span><span class="ui-win__age">09:00</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">ID</span><span class="ui-win__who">Ivan D.</span><span class="ui-win__sub">Beard</span><span class="ui-win__st is-done" data-st>In calendar</span><span class="ui-win__age">10:00</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">FT</span><span class="ui-win__who">Filip T.</span><span class="ui-win__sub">Fade</span><span class="ui-win__st is-done" data-st>In calendar</span><span class="ui-win__age">11:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">DK</span><span class="ui-win__who">Dušan K.</span><span class="ui-win__sub">Haircut and beard</span><span class="ui-win__st is-done" data-st>In calendar</span><span class="ui-win__age">14:00</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">PV</span><span class="ui-win__who">Petar V.</span><span class="ui-win__sub">Haircut</span><span class="ui-win__st is-done" data-st>In calendar</span><span class="ui-win__age">16:15</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">JM</span><span class="ui-win__who">Jovan M.</span><span class="ui-win__sub">Cancelled, slot free</span><span class="ui-win__st is-done" data-st>In calendar</span><span class="ui-win__age">18:00</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">LJ</span><span class="ui-win__who">Luka J.</span><span class="ui-win__sub">Haircut and beard</span><span class="ui-win__st is-done" data-st>In calendar</span><span class="ui-win__age">16:00</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-calendar" data-ui="calendar" data-start="3" data-end="3" data-month="Dec">
+            <div class="ui-cal__head">
+              <div class="ui-cal__month">December <span>2026</span></div>
+              <span class="ui-spacer"></span>
+              <span class="ui-chip ui-chip--plain ui-chip--ink" data-cal-range>3 Dec</span>
+            </div>
+            <div class="ui-cal__dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+            <div class="ui-cal__days">
+              <span class="ui-cal__d is-out"><b>30</b></span><span class="ui-cal__d is-today" data-d="1"><b>1</b></span><span class="ui-cal__d" data-d="2"><b>2</b></span><span class="ui-cal__d is-mark" data-d="3"><b>3</b></span><span class="ui-cal__d" data-d="4"><b>4</b></span><span class="ui-cal__d" data-d="5"><b>5</b></span><span class="ui-cal__d" data-d="6"><b>6</b></span>
+              <span class="ui-cal__d" data-d="7"><b>7</b></span><span class="ui-cal__d" data-d="8"><b>8</b></span><span class="ui-cal__d" data-d="9"><b>9</b></span><span class="ui-cal__d" data-d="10"><b>10</b></span><span class="ui-cal__d" data-d="11"><b>11</b></span><span class="ui-cal__d" data-d="12"><b>12</b></span><span class="ui-cal__d" data-d="13"><b>13</b></span>
+              <span class="ui-cal__d" data-d="14"><b>14</b></span><span class="ui-cal__d" data-d="15"><b>15</b></span><span class="ui-cal__d" data-d="16"><b>16</b></span><span class="ui-cal__d" data-d="17"><b>17</b></span><span class="ui-cal__d" data-d="18"><b>18</b></span><span class="ui-cal__d" data-d="19"><b>19</b></span><span class="ui-cal__d" data-d="20"><b>20</b></span>
+              <span class="ui-cal__d" data-d="21"><b>21</b></span><span class="ui-cal__d" data-d="22"><b>22</b></span><span class="ui-cal__d" data-d="23"><b>23</b></span><span class="ui-cal__d" data-d="24"><b>24</b></span><span class="ui-cal__d" data-d="25"><b>25</b></span><span class="ui-cal__d" data-d="26"><b>26</b></span><span class="ui-cal__d" data-d="27"><b>27</b></span>
+              <span class="ui-cal__d" data-d="28"><b>28</b></span><span class="ui-cal__d" data-d="29"><b>29</b></span><span class="ui-cal__d" data-d="30"><b>30</b></span><span class="ui-cal__d" data-d="31"><b>31</b></span><span class="ui-cal__d is-out"><b>1</b></span><span class="ui-cal__d is-out"><b>2</b></span><span class="ui-cal__d is-out"><b>3</b></span>
+            </div>
+            <div class="ui-cal__events">
+              <div class="ui-cal__ev" data-ev="3"><span class="ui-cal__date"><b>3</b><i>dec</i></span><span class="ui-cal__evtext"><span class="ui-cal__evtitle">17:30 · Marko Marković</span><span class="ui-cal__evsub">Haircut, booked on Instagram</span></span></div>
+              <div class="ui-cal__ev" data-ev="5"><span class="ui-cal__date"><b>5</b><i>dec</i></span><span class="ui-cal__evtext"><span class="ui-cal__evtitle">11:00 · Ana R.</span><span class="ui-cal__evsub">Moved from Friday</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="poredjenje" aria-labelledby="poredjenje-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <h2 id="poredjenje-h">Booking by hand and with the bot</h2>
+          <p class="muted">Messages arrive while you cut. By hand, the client waits for a reply. With the bot, they get a slot at once.</p>
+        </div>
+        <div class="span-6 start-7 panel panel--flush bk-cmp__vis" data-fx="gradient-mesh" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-seed="29" data-fx-params='{"speed":0}'>
+          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:32px;--ay-sm:20px">
+            <div class="ui ui-notify" data-ui="notify">
+              <ul class="ui-notify__list" data-notify-list>
+                <li class="ui-note"><span class="ui-note__ico"><img src="assets/icons/instagram.svg" alt="" width="16" height="16"></span><span class="ui-note__text"><span class="ui-note__title">nikola.s<time>14:02</time></span><span class="ui-note__body">Any slot today after 4pm?</span></span></li>
+                <li class="ui-note"><span class="ui-note__ico"><img src="assets/icons/instagram.svg" alt="" width="16" height="16"></span><span class="ui-note__text"><span class="ui-note__title">ana.r<time>14:09</time></span><span class="ui-note__body">How much is a fade with beard?</span></span></li>
+                <li class="ui-note"><span class="ui-note__ico"><img src="assets/icons/instagram.svg" alt="" width="16" height="16"></span><span class="ui-note__text"><span class="ui-note__title">filip.t<time>14:15</time></span><span class="ui-note__body">Can I come tomorrow morning?</span></span></li>
+              </ul>
+            </div>
+          </div></div>
+        </div>
+      </div>
+      <div class="bk-cmp" role="table" aria-label="Booking by hand compared with the bot">
+        <div class="grid bk-cmp__row bk-cmp__head" role="row">
+          <span class="span-6" role="columnheader"><span class="sr-only">Task</span></span>
+          <span class="span-6 start-7 bk-cmp__pair"><span role="columnheader">By hand</span><span role="columnheader"><span class="bk-apps" aria-hidden="true"><img src="assets/icons/instagram.svg" alt="" width="20" height="20"><img src="assets/icons/google-calendar.svg" alt="" width="19" height="20"><img src="assets/icons/telegram.svg" alt="" width="20" height="20"></span>With the bot</span></span>
+        </div>
+        <div class="grid bk-cmp__row" role="row"><span class="span-6" role="rowheader">Replying to a message</span><span class="span-6 start-7 bk-cmp__pair"><span role="cell">When you can, often only at night</span><span role="cell">In seconds, at night too</span></span></div>
+        <div class="grid bk-cmp__row" role="row"><span class="span-6" role="rowheader">Agreeing on a time</span><span class="span-6 start-7 bk-cmp__pair"><span role="cell">Back and forth until a time fits</span><span role="cell">The bot offers free slots from the calendar</span></span></div>
+        <div class="grid bk-cmp__row" role="row"><span class="span-6" role="rowheader">Messages while you work</span><span class="span-6 start-7 bk-cmp__pair"><span role="cell">You stop working or the client waits</span><span role="cell">You work, the bot answers</span></span></div>
+        <div class="grid bk-cmp__row" role="row"><span class="span-6" role="rowheader">Adding to the calendar</span><span class="span-6 start-7 bk-cmp__pair"><span role="cell">By hand, after the chat</span><span role="cell">Added automatically</span></span></div>
+        <div class="grid bk-cmp__row" role="row"><span class="span-6" role="rowheader">No-show clients</span><span class="span-6 start-7 bk-cmp__pair"><span role="cell">You remember them yourself</span><span role="cell">A mark in the calendar</span></span></div>
+        <div class="grid bk-cmp__row" role="row"><span class="span-6" role="rowheader">Foreign clients</span><span class="span-6 start-7 bk-cmp__pair"><span role="cell">You translate yourself</span><span role="cell">Replies in the client's language</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="za-koga" aria-labelledby="za-koga-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="za-koga-h" class="span-6">A bot for salons that book through DMs</h2>
+        <p class="span-6 start-7">Barbers, hair salons, nails, lashes and brows, tattoo studios, massage and beauty salons. If clients message you on Instagram to book, the bot works for you too.</p>
+      </div>
+      <div class="grid bk-strip">
+        <figure class="span-3 bk-photo"><img src="assets/img/photo-f116533185-960.jpg" width="960" height="640" alt="A barber combs a client's hair" loading="lazy" decoding="async" data-source="stand-in" data-subject="berbernica"></figure>
+        <figure class="span-3 bk-photo"><img src="assets/img/photo-f102310929-960.jpg" width="960" height="1281" alt="A hand with a French manicure" loading="lazy" decoding="async" data-source="stand-in" data-subject="nokti"></figure>
+        <figure class="span-3 bk-photo"><img src="assets/img/photo-f194440279-960.jpg" width="960" height="1432" alt="Tweezers holding false lashes" loading="lazy" decoding="async" data-source="stand-in" data-subject="trepavice"></figure>
+        <figure class="span-3 bk-photo"><img src="assets/img/photo-f61764629-960.jpg" width="960" height="640" alt="A tattoo artist working on an arm" loading="lazy" decoding="async" data-source="stand-in" data-subject="tetovaže"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="podesavanje" aria-labelledby="podesavanje-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="podesavanje-h">Live in 5 days. <span class="muted">You send us the details, we set everything up.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-4">
+          <span class="step-num">1</span>
+          <h3>Day 1: you send the details</h3>
+          <p>Services, prices, opening hours and how long each booking takes.</p>
+          <div class="panel panel--flush" data-fx="grain-gradient" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-seed="63" data-fx-params='{"drift":0,"grainMotion":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:300px;--ax:max(24px, 50% - 150px);--ay:40px;--ay-sm:24px" data-ui-loop>
+              <div class="ui ui-panel ui-checks" data-ui="checklist">
+                <div class="ui-checks__head"><div class="ui-title">What you send</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 4</div></div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.5"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Services and prices</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Opening hours</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Booking length</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Instagram access</span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row span-4">
+          <span class="step-num">2</span>
+          <h3>Days 2 to 4: we connect the accounts</h3>
+          <p>Instagram, ManyChat, Google Calendar and Telegram, then we test it all.</p>
+          <div class="panel panel--flush" data-fx="grain-gradient" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-seed="71" data-fx-params='{"drift":0,"grainMotion":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:300px;--ax:max(24px, 50% - 150px);--ay:40px;--ay-sm:24px">
+              <div class="ui ui-panel ui-apps" data-ui="integrations">
+                <div class="ui-head"><div class="ui-title">Connected</div><span class="ui-spacer"></span><div class="ui-meta" data-apps-count>3 of 3</div></div>
+                <ul class="ui-apps__list">
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img src="assets/icons/instagram.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">Instagram</span><span class="ui-app__sub">Reads and sends DMs</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img src="assets/icons/google-calendar.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">Google Calendar</span><span class="ui-app__sub">Adds bookings</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img src="assets/icons/telegram.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">Telegram</span><span class="ui-app__sub">Sends you alerts</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row span-4">
+          <span class="step-num">3</span>
+          <h3>Day 5: the bot answers clients</h3>
+          <p>From then on it books by itself, and you get alerts on your phone.</p>
+          <div class="panel panel--flush" data-fx="grain-gradient" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-seed="82" data-fx-params='{"drift":0,"grainMotion":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:300px;--ax:max(24px, 50% - 150px);--ay:40px;--ay-sm:24px">
+              <div class="ui ui-panel bk-tgcard">
+                <div class="ui-head"><img src="assets/icons/telegram.svg" alt="" width="18" height="18"><div class="ui-title">Bees bot</div><span class="ui-spacer"></span><span class="ui-meta">09:12</span></div>
+                <p class="bk-tgcard__q">📅 New booking<br><b>Milan P.</b> · Friday 12:00 · Haircut</p>
+                <p class="bk-tgcard__tag">The first booking the bot made on its own.</p>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cene" aria-labelledby="cene-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <h2 id="cene-h">Plan pricing</h2>
+          <p class="muted">A monthly plan and a one-time setup fee, in euros. You pay for ManyChat Pro directly to ManyChat. Premium plans are coming soon.</p>
+          <div class="panel panel--flush bk-side-vis" data-fx="silk-folds" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}' data-fx-seed="41" data-fx-params='{"speed":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:360px;--ax:max(20px, 50% - 180px);--ay:28px;--ay-sm:20px">
+              <div class="ui ui-panel bk-mini">
+                <div class="ui-head"><img src="assets/icons/instagram.svg" alt="" width="16" height="16"><div class="ui-title">Salon, Pro Team</div></div>
+                <div class="d-chat">
+                  <div class="d-msg d-msg--me">Can I get a haircut on Saturday?</div>
+                  <div class="d-msg d-msg--bot">Sure! Who would you like: Ana, Jelena or Marko?</div>
+                  <div class="d-msg d-msg--me">Jelena, please</div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </div>
+        <article class="card card--plan span-4 start-5 is-featured">
+          <h3>Pro Solo</h3>
+          <p class="muted">For one barber or stylist</p>
+          <p class="price"><span class="t-stat">119&nbsp;€</span><span class="muted">a month</span></p>
+          <p>Setup 149&nbsp;€, paid once.</p>
+          <a class="btn btn--secondary" href="https://wa.me/381638435456">Order Pro Solo</a>
+          <ul class="checks">
+            <li>Every bot feature</li>
+            <li>One calendar</li>
+            <li>Client records</li>
+            <li>Morning schedule on Telegram</li>
+          </ul>
+        </article>
+        <article class="card card--plan span-4 start-9">
+          <h3>Pro Team</h3>
+          <p class="muted">For salons with up to 5 staff</p>
+          <p class="price"><span class="t-stat">169&nbsp;€</span><span class="muted">a month</span></p>
+          <p>Setup 199&nbsp;€. Each staff member over 5 is 30&nbsp;€ a month.</p>
+          <a class="btn btn--secondary" href="https://wa.me/381638435456">Order Pro Team</a>
+          <ul class="checks">
+            <li>Every bot feature</li>
+            <li>A calendar for each staff member</li>
+            <li>The client picks who they book with</li>
+            <li>Opening hours per staff member</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pitanja" aria-labelledby="pitanja-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="pitanja-h">Questions about the bot</h2>
+          <p class="muted">If your question isn't here, message us on WhatsApp or Viber.</p>
+          <ul class="bk-contact">
+            <li><a href="https://wa.me/381638435456"><img src="assets/icons/whatsapp.svg" alt="" width="28" height="28">WhatsApp</a></li>
+            <li><a href="viber://chat?number=%2B381638435456"><img src="assets/icons/viber.svg" alt="" width="28" height="28">Viber</a></li>
+            <li><a href="https://ig.me/m/bees.automate"><img src="assets/icons/instagram.svg" alt="" width="28" height="28">Instagram</a></li>
+          </ul>
+          <div class="panel panel--flush bk-side-vis" data-fx="silk-folds" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}' data-fx-seed="52" data-fx-params='{"speed":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(20px, 50% - 190px);--ay:28px;--ay-sm:20px">
+              <div class="ui ui-panel bk-mini">
+                <div class="ui-head"><img src="assets/icons/instagram.svg" alt="" width="16" height="16"><div class="ui-title">Your salon</div></div>
+                <div class="d-chat">
+                  <div class="d-msg d-msg--me">Are you open on Sundays?</div>
+                  <div class="d-msg d-msg--bot">We are closed on Sundays. The first free slot is Monday at 10:00. Shall I book it?</div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Do I need to know anything technical to use the bot?</h3><p>No. You send us your services, prices and hours, and we set up and connect everything else.</p></div>
+          <div class="faq__item"><h3>What does the bot need to start?</h3><p>A business Instagram account, Google Calendar and Telegram on your phone. We open the ManyChat Pro account together.</p></div>
+          <div class="faq__item"><h3>What if the bot doesn't know the answer?</h3><p>The bot only answers from the details you gave us. You still see every message in Instagram and can step in.</p></div>
+          <div class="faq__item"><h3>Can I cancel a booking in the calendar myself?</h3><p>Yes. Send /otkazi in Telegram, the booking is removed from the calendar and the bot apologises to the client.</p></div>
+          <div class="faq__item"><h3>Does the bot send reminders?</h3><p>Only when the client wrote in the last 24 hours, because Instagram allows no other automatic messages.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Try the bot on our Instagram</h2><p class="t-lead">Message @bees.automate as a client and book a slot.</p></div>
+        <a class="btn btn--primary" href="https://ig.me/m/bees.automate">Try the bot<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">BEES Automate</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">BEES Automate</a>
+          <p class="footer__lede">Booking bots for Instagram DMs.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Bot</h3><ul><li><a href="#funkcije">Features</a></li><li><a href="#kalendar">Calendar</a></li><li><a href="#gubitak">Calculator</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Who it's for</h3><ul><li><a href="#za-koga">Salons</a></li><li><a href="#poredjenje">Comparison</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Pricing</h3><ul><li><a href="#cene">Plans</a></li><li><a href="#podesavanje">Setup</a></li><li><a href="#pitanja">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="https://wa.me/381638435456">WhatsApp</a></li><li><a href="viber://chat?number=%2B381638435456">Viber</a></li><li><a href="tel:+381638435456">+381 63 843 5456</a></li><li><a href="https://luka22589.github.io/barber-privacy/">Privacy</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 BEES Automate</span>
+        <div class="socials"><a href="https://www.instagram.com/bees.automate/" aria-label="Instagram"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></div>
+        <a class="credits" href="credits.html">Photographs via Wikimedia Commons · Product names and logos are trademarks of their owners</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="https://ig.me/m/bees.automate">Try the bot<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="calc.js" defer></script>
+</body>
+</html>
