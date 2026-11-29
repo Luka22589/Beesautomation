@@ -250,7 +250,7 @@ img[src$="instagram.svg"]:not(.menu-card img) { filter: invert(1); }
 }
 
 /* ---------- smooth jumps from the menu and buttons to a section */
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* (smooth.js glides; the browser's own smooth scrolling stays off so the two never fight) */
 
 /* ---------- reveal: a section's parts rise in as they reach the screen (reveal.js) */
 .bk-rv { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
