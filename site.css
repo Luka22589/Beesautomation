@@ -279,3 +279,51 @@ img[src$="instagram.svg"]:not(.menu-card img) { filter: invert(1); }
 .bk-bee { position: absolute; left: 0; top: 0; width: 34px; height: 27px; will-change: transform; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .35)); }
 .bk-bee svg { display: block; overflow: visible; }
 .bk-bee__w { transform-box: fill-box; transform-origin: 50% 100%; }
+
+/* ---------- order form (order.js): a dialog over the page, a bottom sheet on a phone */
+html.bk-lock { overflow: hidden; }
+.bk-order { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg, 18px);
+  background: var(--surface); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+.bk-order::backdrop { background: rgb(0 0 0 / .6); backdrop-filter: blur(6px); }
+.bk-order[open] { animation: bk-pop .32s cubic-bezier(.2,.8,.2,1); }
+@keyframes bk-pop { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+@keyframes bk-sheet { from { transform: translateY(100%); } }
+.bk-order__form, .bk-order__done { display: grid; gap: var(--s-4); padding: var(--s-6); }
+.bk-order__form[hidden], .bk-order__done[hidden], .bk-order__team[hidden], .bk-order__err[hidden] { display: none; }
+.bk-order__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.bk-order h2 { margin: 0; font-size: 28px; }
+.bk-order__x { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: none; color: inherit; font-size: 22px; cursor: pointer; }
+.bk-order__x:hover { border-color: var(--p-accent); color: var(--p-accent); }
+.bk-order__plans { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); min-width: 0; }
+.bk-plan { position: relative; display: block; cursor: pointer; }
+.bk-plan input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.bk-plan span { display: grid; gap: 4px; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: var(--r-md, 14px); transition: border-color .2s, background .2s; }
+.bk-plan b { font-size: 17px; }
+.bk-plan small { color: var(--muted); font-size: 13px; }
+.bk-plan input:checked + span { border-color: var(--p-accent); background: color-mix(in oklab, var(--p-accent) 10%, transparent); }
+.bk-plan input:focus-visible + span { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+.bk-order__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3) var(--s-4); }
+.bk-order__wide { grid-column: 1 / -1; }
+.bk-order .field input { width: 100%; }
+.bk-order__team small { font-weight: 400; }
+.bk-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.bk-order__sum { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); padding: 14px 16px; border-radius: var(--r-md, 14px); background: var(--bg); }
+.bk-order__sum span { display: grid; gap: 2px; color: var(--muted); font-size: 13px; }
+.bk-order__sum b { color: var(--p-accent); font: var(--display-weight) 28px/1.1 var(--font-display); letter-spacing: -0.02em; }
+.bk-order__err { margin: 0; color: #ff8a7a; font-size: var(--t-small); }
+.bk-order__send { width: 100%; height: 52px; }
+.bk-order__note { margin: 0; text-align: center; font-size: 13px; }
+.bk-order__done { justify-items: start; }
+.bk-order__ok { display: grid; place-items: center; width: 52px; height: 52px; background: var(--p-accent); color: #0f0f0f; font-size: 26px; font-weight: 700;
+  clip-path: polygon(50% 0, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%); }
+.bk-order__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); width: 100%; }
+.bk-order__steps li { display: grid; grid-template-columns: 96px 1fr; gap: var(--s-3); padding: 12px 0; border-top: 1px solid var(--line); }
+.bk-order__steps b { color: var(--p-accent); }
+@media (max-width: 639px) {
+  .bk-order { width: 100vw; max-width: none; margin: auto 0 0; border-radius: 20px 20px 0 0; max-height: 92dvh; }
+  .bk-order[open] { animation-name: bk-sheet; }
+  .bk-order__form, .bk-order__done { padding: var(--s-5) var(--s-4) calc(var(--s-5) + env(safe-area-inset-bottom)); }
+  .bk-order__grid { grid-template-columns: 1fr; }
+  .bk-order h2 { font-size: 24px; }
+  .bk-order .field input { font-size: 16px; }   /* no zoom on iPhone */
+}

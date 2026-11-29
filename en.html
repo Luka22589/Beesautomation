@@ -54,7 +54,7 @@
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=4">
 </head>
 <body>
 <!-- type: software (AI booking bot for salons; site-kind software)
@@ -462,7 +462,7 @@
           <p class="muted">For one barber or stylist</p>
           <p class="price"><span class="t-stat">119&nbsp;€</span><span class="muted">a month</span></p>
           <p>Setup 149&nbsp;€, paid once.</p>
-          <a class="btn btn--secondary" href="https://wa.me/381638435456">Order Pro Solo</a>
+          <a class="btn btn--secondary" href="https://wa.me/381638435456" data-order="solo">Order Pro Solo</a>
           <ul class="checks">
             <li>Every bot feature</li>
             <li>One calendar</li>
@@ -475,7 +475,7 @@
           <p class="muted">For a hive of up to 5 staff</p>
           <p class="price"><span class="t-stat">169&nbsp;€</span><span class="muted">a month</span></p>
           <p>Setup 199&nbsp;€. Each staff member over 5 is 30&nbsp;€ a month.</p>
-          <a class="btn btn--secondary" href="https://wa.me/381638435456">Order Pro Team</a>
+          <a class="btn btn--secondary" href="https://wa.me/381638435456" data-order="team">Order Pro Team</a>
           <ul class="checks">
             <li>Every bot feature</li>
             <li>A calendar for each staff member</li>
@@ -552,6 +552,36 @@
   </div>
 </footer>
 
+<dialog class="bk-order" id="narudzbina" aria-labelledby="order-h">
+  <form class="bk-order__form" novalidate>
+    <div class="bk-order__head"><h2 id="order-h">Order the bot</h2><button type="button" class="bk-order__x" data-close aria-label="Close">×</button></div>
+    <fieldset class="bk-order__plans"><legend class="sr-only">Plan</legend>
+      <label class="bk-plan"><input type="radio" name="paket" value="Pro Solo" checked><span><b>Pro Solo</b><small>One stylist, 119&nbsp;€ a month</small></span></label>
+      <label class="bk-plan"><input type="radio" name="paket" value="Pro Team"><span><b>Pro Team</b><small>Up to 5 staff, 169&nbsp;€ a month</small></span></label>
+    </fieldset>
+    <div class="field bk-order__team" hidden><label for="o-radnici">How many staff work in the salon</label><input id="o-radnici" name="radnici" type="number" min="2" max="50" value="3" inputmode="numeric"><small class="muted">Each one over 5 is 30&nbsp;€ a month.</small></div>
+    <div class="bk-order__grid">
+      <div class="field"><label for="o-ime">Full name</label><input id="o-ime" name="ime" autocomplete="name" required></div>
+      <div class="field"><label for="o-tel">Phone</label><input id="o-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      <div class="field bk-order__wide"><label for="o-mail">Email</label><input id="o-mail" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+      <div class="field"><label for="o-salon">Salon name</label><input id="o-salon" name="salon" autocomplete="organization"></div>
+      <div class="field"><label for="o-ig">Salon Instagram</label><input id="o-ig" name="instagram" autocomplete="off" autocapitalize="off"></div>
+    </div>
+    <input class="bk-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="bk-order__sum" aria-live="polite"><span>Monthly<b data-o-month>119&nbsp;€</b></span><span>Setup, once<b data-o-setup>149&nbsp;€</b></span></div>
+    <p class="bk-order__err" data-o-err role="alert" hidden></p>
+    <button class="btn btn--primary bk-order__send" type="submit">Send order</button>
+    <p class="muted bk-order__note">You pay nothing now. We get in touch to arrange the setup.</p>
+  </form>
+  <div class="bk-order__done" hidden>
+    <span class="bk-order__ok" aria-hidden="true">✓</span>
+    <h2>Thank you, your order is in</h2>
+    <p class="muted">We will contact you by phone or email. In 5 days the bee is in your hive:</p>
+    <ol class="bk-order__steps"><li><b>Day 1</b>You send services, prices and hours</li><li><b>Day 2 to 4</b>We connect the accounts and test</li><li><b>Day 5</b>The bot answers your clients</li></ol>
+    <button class="btn btn--secondary" type="button" data-close>Close</button>
+  </div>
+</dialog>
+
 <nav class="actionbar" aria-label="Quick actions" data-bar="always">
   <a class="btn btn--primary" href="https://ig.me/m/bees.automate">Try the bot<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
 </nav>
@@ -564,5 +594,6 @@
 <script src="reveal.js?v=3" defer></script>
 <script src="smooth.js?v=3" defer></script>
 <script src="bees.js?v=6" defer></script>
+<script src="order.js?v=1" defer></script>
 </body>
 </html>

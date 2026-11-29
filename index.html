@@ -54,7 +54,7 @@
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=4">
 </head>
 <body>
 <!-- type: software (AI booking bot for salons; site-kind software)
@@ -462,7 +462,7 @@
           <p class="muted">Za jednog berbera ili jednu radnicu</p>
           <p class="price"><span class="t-stat">119&nbsp;€</span><span class="muted">mesečno</span></p>
           <p>Podešavanje 149&nbsp;€, plaća se jednom.</p>
-          <a class="btn btn--secondary" href="https://wa.me/381638435456">Naručite Pro Solo</a>
+          <a class="btn btn--secondary" href="https://wa.me/381638435456" data-order="solo">Naručite Pro Solo</a>
           <ul class="checks">
             <li>Sve funkcije bota</li>
             <li>Jedan kalendar</li>
@@ -475,7 +475,7 @@
           <p class="muted">Za košnicu sa do 5 majstora</p>
           <p class="price"><span class="t-stat">169&nbsp;€</span><span class="muted">mesečno</span></p>
           <p>Podešavanje 199&nbsp;€. Svaki radnik preko 5 je 30&nbsp;€ mesečno.</p>
-          <a class="btn btn--secondary" href="https://wa.me/381638435456">Naručite Pro Team</a>
+          <a class="btn btn--secondary" href="https://wa.me/381638435456" data-order="team">Naručite Pro Team</a>
           <ul class="checks">
             <li>Sve funkcije bota</li>
             <li>Kalendar za svakog radnika</li>
@@ -552,6 +552,36 @@
   </div>
 </footer>
 
+<dialog class="bk-order" id="narudzbina" aria-labelledby="order-h">
+  <form class="bk-order__form" novalidate>
+    <div class="bk-order__head"><h2 id="order-h">Naručite bota</h2><button type="button" class="bk-order__x" data-close aria-label="Zatvori">×</button></div>
+    <fieldset class="bk-order__plans"><legend class="sr-only">Paket</legend>
+      <label class="bk-plan"><input type="radio" name="paket" value="Pro Solo" checked><span><b>Pro Solo</b><small>Jedan majstor, 119&nbsp;€ mesečno</small></span></label>
+      <label class="bk-plan"><input type="radio" name="paket" value="Pro Team"><span><b>Pro Team</b><small>Do 5 majstora, 169&nbsp;€ mesečno</small></span></label>
+    </fieldset>
+    <div class="field bk-order__team" hidden><label for="o-radnici">Koliko majstora radi u salonu</label><input id="o-radnici" name="radnici" type="number" min="2" max="50" value="3" inputmode="numeric"><small class="muted">Svaki majstor preko 5 je 30&nbsp;€ mesečno.</small></div>
+    <div class="bk-order__grid">
+      <div class="field"><label for="o-ime">Ime i prezime</label><input id="o-ime" name="ime" autocomplete="name" required></div>
+      <div class="field"><label for="o-tel">Telefon</label><input id="o-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      <div class="field bk-order__wide"><label for="o-mail">Email</label><input id="o-mail" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+      <div class="field"><label for="o-salon">Ime salona</label><input id="o-salon" name="salon" autocomplete="organization"></div>
+      <div class="field"><label for="o-ig">Instagram salona</label><input id="o-ig" name="instagram" autocomplete="off" autocapitalize="off"></div>
+    </div>
+    <input class="bk-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="bk-order__sum" aria-live="polite"><span>Mesečno<b data-o-month>119&nbsp;€</b></span><span>Podešavanje, jednom<b data-o-setup>149&nbsp;€</b></span></div>
+    <p class="bk-order__err" data-o-err role="alert" hidden></p>
+    <button class="btn btn--primary bk-order__send" type="submit">Pošaljite narudžbinu</button>
+    <p class="muted bk-order__note">Ništa ne plaćate sada. Javljamo vam se da dogovorimo podešavanje.</p>
+  </form>
+  <div class="bk-order__done" hidden>
+    <span class="bk-order__ok" aria-hidden="true">✓</span>
+    <h2>Hvala, narudžbina je stigla</h2>
+    <p class="muted">Javljamo vam se na telefon ili email. Za 5 dana pčela je u vašoj košnici:</p>
+    <ol class="bk-order__steps"><li><b>Dan 1</b>Pošaljete usluge, cene i radno vreme</li><li><b>Dan 2 do 4</b>Povezujemo naloge i testiramo</li><li><b>Dan 5</b>Bot odgovara vašim klijentima</li></ol>
+    <button class="btn btn--secondary" type="button" data-close>Zatvori</button>
+  </div>
+</dialog>
+
 <nav class="actionbar" aria-label="Brze akcije" data-bar="always">
   <a class="btn btn--primary" href="https://ig.me/m/bees.automate">Isprobajte bota<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
 </nav>
@@ -564,5 +594,6 @@
 <script src="reveal.js?v=3" defer></script>
 <script src="smooth.js?v=3" defer></script>
 <script src="bees.js?v=6" defer></script>
+<script src="order.js?v=1" defer></script>
 </body>
 </html>
