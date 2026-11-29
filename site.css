@@ -236,3 +236,15 @@ img[src$="instagram.svg"]:not(.menu-card img) { filter: invert(1); }
   :root:has(> body > nav.actionbar) { --bar: 64px; }
   .actionbar { height: auto; min-height: 64px; }
 }
+
+/* ---------- the hive: honey accent (in the :root block), honeycomb cells on the logo and the calendar's day */
+.bk-note--new { background: #2a2312; }
+.mark.mark--initial { border-radius: 0; clip-path: polygon(50% 0, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%); width: 26px; height: 26px; }
+.ui-cal__d.is-today b { border-radius: 0; clip-path: polygon(50% 0, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%); }
+.ui-cal__d.is-mark b { border-radius: 0; box-shadow: none; background: color-mix(in oklab, var(--u-accent) 14%, transparent); clip-path: polygon(50% 0, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%); }
+/* the closing line: a sentence, set a little smaller than the two-word name it replaced */
+.close__word--line { font-size: 10.2cqi; white-space: nowrap; }
+@media (max-width: 639px) {
+  #pitanja .bk-side-vis { display: none; }
+  #podesavanje .panel { --p-h: 236px; }
+}

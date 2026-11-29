@@ -29,7 +29,7 @@
 <style>
 :root {
   --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
-  --p-accent: #dafa9c; --p-accent-ink: #0f0f0f; --p-action: #dafa9c; --p-action-ink: #0f0f0f;
+  --p-accent: #f5bf42; --p-accent-ink: #0f0f0f; --p-action: #f5bf42; --p-action-ink: #0f0f0f;
   --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #5f5f5f;
   --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
   --font-display: "Geist", system-ui, sans-serif;
@@ -113,7 +113,7 @@
       <div class="hero__c">
         <a class="pill" href="#podesavanje"><span>Bot radi za 5 dana</span><span class="muted">Pogledajte korake</span></a>
         <h1 id="hero-h">Instagram bot koji zakazuje termine</h1>
-        <p class="hero__lead">Klijent vam piše u DM, bot mu ponudi slobodne termine, upiše ga u Google Kalendar i javi vam na Telegram. Za berbernice i salone.</p>
+        <p class="hero__lead">Kao u košnici, svako ima svoj posao. Vi radite sa klijentima, a bot odgovara u DM-u, upisuje termine u Google Kalendar i javlja vam na Telegram.</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://ig.me/m/bees.automate">Isprobajte bota<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#cene">Pogledajte cene</a></div>
       </div>
       <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="7" role="img" aria-label="Klijent zakazuje šišanje u Instagram poruci, termin se pojavljuje u Google Kalendaru, a berber dobija obaveštenje na Telegramu">
@@ -152,7 +152,7 @@
   <section class="section" id="gubitak" aria-labelledby="gubitak-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="gubitak-h">Koliko termina gubite u Instagram porukama. <span class="muted">Upišite svoje brojeve.</span></h2>
+        <h2 id="gubitak-h">Koliko meda gubite u Instagram porukama. <span class="muted">Svaka poruka bez odgovora je izgubljen termin.</span></h2>
       </div>
       <div class="grid bk-calc" data-calc>
         <div class="card span-6 bk-calc__form" role="group" aria-label="Unos za računicu">
@@ -186,7 +186,7 @@
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="funkcije-h">Bot odgovara dok vi radite. <span class="muted">Četiri posla koja više ne radite ručno.</span></h2>
+          <h2 id="funkcije-h">Posao vaše pčele radilice. <span class="muted">Četiri posla koja bot radi sam, dok vi radite svoj.</span></h2>
         </div>
         <div class="grid">
           <article class="card card--row span-6">
@@ -270,8 +270,8 @@
   <section class="section ground-inverse" id="kalendar" aria-labelledby="kalendar-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
     <div class="wrap">
       <div class="grid">
-        <h2 id="kalendar-h" class="span-5">Svi termini u vašem Google Kalendaru</h2>
-        <p class="span-6 start-7 muted">Bot upisuje svaki termin sa imenom klijenta i uslugom. Za svaki novi, pomeren ili otkazan termin dobijate poruku na Telegramu.</p>
+        <h2 id="kalendar-h" class="span-5">Svaki termin u svojoj ćeliji, kao u saću</h2>
+        <p class="span-6 start-7 muted">Bot upisuje svaki termin u Google Kalendar, sa imenom klijenta i uslugom. Za svaki novi, pomeren ili otkazan termin dobijate poruku na Telegramu.</p>
       </div>
       <div class="ui app fill" role="img" aria-label="Lista današnjih termina pored mesečnog kalendara sa označenim danima" data-ui-pause-host>
         <div class="app__pane app__pane--list">
@@ -333,8 +333,8 @@
     <div class="wrap">
       <div class="grid">
         <div class="span-6 stack-4">
-          <h2 id="poredjenje-h">Zakazivanje ručno i sa botom</h2>
-          <p class="muted">Dok šišate, poruke stižu. Ručno, klijent čeka odgovor. Sa botom, dobije termin odmah.</p>
+          <h2 id="poredjenje-h">Salon bez pčele i sa pčelom</h2>
+          <p class="muted">Dok šišate, poruke stižu. Bez pčele, klijent čeka odgovor. Sa pčelom, dobije termin odmah.</p>
         </div>
         <div class="span-6 start-7 panel panel--flush bk-cmp__vis" data-fx="gradient-mesh" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-seed="29" data-fx-params='{"speed":0}'>
           <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:32px;--ay-sm:20px">
@@ -366,7 +366,7 @@
   <section class="section" id="za-koga" aria-labelledby="za-koga-h">
     <div class="wrap">
       <div class="grid">
-        <h2 id="za-koga-h" class="span-6">Bot za salone koji zakazuju preko DM-a</h2>
+        <h2 id="za-koga-h" class="span-6">Svaki salon je košnica. <span class="muted">Bot preuzima poruke u svakoj.</span></h2>
         <p class="span-6 start-7">Berbernice, frizerski saloni, nokti, trepavice i obrve, tetovaže, masaže i kozmetički saloni. Ako klijenti pišu na Instagramu da zakažu, bot radi i za vas.</p>
       </div>
       <div class="grid bk-strip">
@@ -381,7 +381,7 @@
   <section class="section" id="podesavanje" aria-labelledby="podesavanje-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="podesavanje-h">Bot radi za 5 dana. <span class="muted">Vi nam pošaljete podatke, mi sve podesimo.</span></h2>
+        <h2 id="podesavanje-h">Za 5 dana pčela je u vašoj košnici. <span class="muted">Vi nam pošaljete podatke, mi sve podesimo.</span></h2>
       </div>
       <div class="grid">
         <article class="card card--row span-4">
@@ -472,7 +472,7 @@
         </article>
         <article class="card card--plan span-4 start-9">
           <h3>Pro Team</h3>
-          <p class="muted">Za salone sa do 5 radnika</p>
+          <p class="muted">Za košnicu sa do 5 majstora</p>
           <p class="price"><span class="t-stat">169&nbsp;€</span><span class="muted">mesečno</span></p>
           <p>Podešavanje 199&nbsp;€. Svaki radnik preko 5 je 30&nbsp;€ mesečno.</p>
           <a class="btn btn--secondary" href="https://wa.me/381638435456">Naručite Pro Team</a>
@@ -511,6 +511,7 @@
           </div>
         </div>
         <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Zašto se zovemo BEES?</h3><p>U košnici niko nikome ne govori šta da radi. Svaka pčela zna svoj posao i košnica radi sama. Tako radi i bot: vi radite svoj zanat, a on poruke i termine.</p></div>
           <div class="faq__item"><h3>Da li za bota moram da znam nešto o tehnologiji?</h3><p>Ne. Pošaljete nam usluge, cene i radno vreme, a mi podesimo i povežemo sve ostalo.</p></div>
           <div class="faq__item"><h3>Šta mi treba da bot počne da radi?</h3><p>Poslovni Instagram nalog, Google Kalendar i Telegram na telefonu. ManyChat Pro nalog otvaramo zajedno.</p></div>
           <div class="faq__item"><h3>Šta ako bot ne zna odgovor?</h3><p>Bot odgovara samo iz podataka koje ste nam dali. Sve poruke i dalje vidite u Instagramu i možete da se uključite.</p></div>
@@ -526,10 +527,10 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Probajte bota na našem Instagramu</h2><p class="t-lead">Pišite @bees.automate kao klijent i zakažite termin.</p></div>
+        <div><h2 id="close-h">Pustite pčelu da radi</h2><p class="t-lead">Pišite @bees.automate kao klijent, zakažite termin i vidite kako bot radi svoj posao.</p></div>
         <a class="btn btn--primary" href="https://ig.me/m/bees.automate">Isprobajte bota<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <p class="close__word" aria-hidden="true">BEES Automate</p>
+      <p class="close__word close__word--line" aria-hidden="true">Svako radi svoj posao.</p>
     </div>
     <div class="closing__links">
       <div class="grid">
