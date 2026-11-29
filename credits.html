@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="sr" data-type="software" data-radius="soft" data-ground="sky" data-buttons="arrow" data-motion>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="arrow" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BEES Automate: photograph credits</title>
 <meta name="description" content="The photographers, licences and source pages of the photographs on the BEES Automate website.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="BEES Automate: Instagram bot za zakazivanje termina">
-<meta property="og:description" content="Klijenti zakazuju u Instagram porukama, a vi dobijate termin u kalendaru.">
+<meta property="og:title" content="BEES Automate: an Instagram booking bot">
+<meta property="og:description" content="Clients book in Instagram DMs, and the booking lands in your calendar.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0f0f0f">
 <link rel="alternate" hreflang="sr" href="index.html">
 <link rel="alternate" hreflang="en" href="en.html">
-<!-- <link rel="canonical" href="https://beesautomate.com/"> (once the domain is live) -->
+<!-- <link rel="canonical" href="https://beesautomate.com/en.html"> (once the domain is live) -->
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,6 +47,7 @@
 <link rel="stylesheet" href="assets/ui/integrations/fragment.css">
 <link rel="stylesheet" href="assets/ui/window/fragment.css">
 <link rel="stylesheet" href="assets/ui/calendar/fragment.css">
+<script>/* one screen height, read once: iPhone Chrome changes 100svh/lvh while its bars slide, which moved the page under the finger; read again only when the width changes (turning the phone) */(function(){var d=document.documentElement,w=-1;function s(){if(innerWidth===w)return;w=innerWidth;d.style.setProperty('--sh',innerHeight+'px')}s();addEventListener('resize',s)})()</script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -67,40 +68,40 @@
 
 <header class="nav">
   <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Preskoči na sadržaj</a>
+    <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">B</span>BEES Automate</a>
-    <nav class="nav__links" aria-label="Glavni meni">
+    <nav class="nav__links" aria-label="Main menu">
       <div class="nav__item">
         <a class="nav__link" href="#funkcije">Bot <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
             <a class="menu-card span-4" href="#funkcije">
               <div class="panel menu-ic"><img class="ic ic-40 ic-ink" src="assets/icons/instagram.svg" alt="" width="40" height="40"></div>
-              <span class="t-card">Odgovori u porukama</span>
-              <span class="t-small muted">Cene, radno vreme i slobodni termini</span>
+              <span class="t-card">Replies in DMs</span>
+              <span class="t-small muted">Prices, opening hours and free slots</span>
             </a>
             <a class="menu-card span-4" href="#kalendar">
               <div class="panel menu-ic"><img class="ic ic-40" src="assets/icons/google-calendar.svg" alt="" width="37" height="40"></div>
-              <span class="t-card">Termini u kalendaru</span>
-              <span class="t-small muted">Svaki termin upisan u Google Kalendar</span>
+              <span class="t-card">Bookings in your calendar</span>
+              <span class="t-small muted">Every booking added to Google Calendar</span>
             </a>
             <a class="menu-card span-4" href="#podesavanje">
               <div class="panel menu-ic"><img class="ic ic-40" src="assets/icons/telegram.svg" alt="" width="40" height="40"></div>
-              <span class="t-card">Obaveštenja na Telegramu</span>
-              <span class="t-small muted">Novi, pomeren i otkazan termin</span>
+              <span class="t-card">Alerts on Telegram</span>
+              <span class="t-small muted">New, moved and cancelled bookings</span>
             </a>
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#za-koga">Za koga</a></div>
-      <div class="nav__item"><a class="nav__link" href="#cene">Cene</a></div>
-      <div class="nav__item"><a class="nav__link" href="#pitanja">Pitanja</a></div>
+      <div class="nav__item"><a class="nav__link" href="#za-koga">Who it's for</a></div>
+      <div class="nav__item"><a class="nav__link" href="#cene">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pitanja">Questions</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html" hreflang="sr" lang="sr">Srpski</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="nav__link" href="en.html" hreflang="en" lang="en">English</a>
-      <a class="btn btn--primary" href="https://ig.me/m/bees.automate">Isprobajte bota</a>
+      <a class="btn btn--primary" href="https://ig.me/m/bees.automate">Try the bot<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Meni">
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
   </div>
@@ -114,7 +115,7 @@
       <li><a href="https://commons.wikimedia.org/wiki/File:Beauty_salon_in_iran,_Job_or_business_in_iran,_Iranian_Barbershop,_Mashhad_city,_free_Photo_07.jpg">Mostafameraji</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Italian-tattoo-artist-at-work.jpg">Technopop.tattoo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Woman_applying_false_magnetic_eyelashes_with_metal_applicator.jpg">Shixart1985</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:French_Manicure_with_Glitter_nail_art_on_ring_finger.jpg">Theknowhau</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Paznokcie_hybrydowe_matowe.jpg">MicroPani</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
     </ul>
   </section>
 </main>
@@ -123,26 +124,26 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Probajte bota na našem Instagramu</h2><p class="t-lead">Pišite @bees.automate kao klijent i zakažite termin.</p></div>
-        <a class="btn btn--primary" href="https://ig.me/m/bees.automate">Isprobajte bota<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div><h2 id="close-h">Try the bot on our Instagram</h2><p class="t-lead">Message @bees.automate as a client and book a slot.</p></div>
+        <a class="btn btn--primary" href="https://ig.me/m/bees.automate">Try the bot<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">BEES Automate</p>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">B</span>BEES Automate</a>
-          <p class="footer__lede">Botovi za zakazivanje u Instagram porukama.</p>
+          <a class="nav__logo" href="#top">BEES Automate</a>
+          <p class="footer__lede">Booking bots for Instagram DMs.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Bot</h3><ul><li><a href="#funkcije">Funkcije</a></li><li><a href="#kalendar">Kalendar</a></li><li><a href="#gubitak">Računica</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Za koga</h3><ul><li><a href="#za-koga">Saloni</a></li><li><a href="#poredjenje">Poređenje</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Cene</h3><ul><li><a href="#cene">Paketi</a></li><li><a href="#podesavanje">Podešavanje</a></li><li><a href="#pitanja">Pitanja</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Kontakt</h3><ul><li><a href="https://wa.me/381638435456">WhatsApp</a></li><li><a href="viber://chat?number=%2B381638435456">Viber</a></li><li><a href="tel:+381638435456">+381 63 843 5456</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Bot</h3><ul><li><a href="#funkcije">Features</a></li><li><a href="#kalendar">Calendar</a></li><li><a href="#gubitak">Calculator</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Who it's for</h3><ul><li><a href="#za-koga">Salons</a></li><li><a href="#poredjenje">Comparison</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Pricing</h3><ul><li><a href="#cene">Plans</a></li><li><a href="#podesavanje">Setup</a></li><li><a href="#pitanja">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="https://wa.me/381638435456">WhatsApp</a></li><li><a href="viber://chat?number=%2B381638435456">Viber</a></li><li><a href="tel:+381638435456">+381 63 843 5456</a></li><li><a href="https://luka22589.github.io/barber-privacy/">Privacy</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 BEES Automate &nbsp; <a href="https://luka22589.github.io/barber-privacy/">Privatnost</a></span>
+        <span>&copy; 2026 BEES Automate</span>
         <div class="socials"><a href="https://www.instagram.com/bees.automate/" aria-label="Instagram"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></div>
-        <span class="credits-slot"></span>
+        <a class="credits" href="credits.html">Photographs via Wikimedia Commons · Product names and logos are trademarks of their owners</a>
       </div>
     </div>
   </div>
