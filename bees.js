@@ -89,13 +89,15 @@
   const days = setup ? [...setup.querySelectorAll('h3')] : [];
   if (days.length) (async () => {
     const layer = layerIn(setup), b = bee(layer);
-    await whenSeen(setup);
-    await wait(900);
     const at = el => { const p = rel(layer, textEnd(el)); return [p.x + p.w + 22, p.y + 2]; };
-    b._x = -50; b._y = at(days[0])[1]; place(b);
-    for (const d of days) { const [x, y] = at(d); await fly(b, x, y, 1300, 50); await hover(b, 700); }
     addEventListener('resize', () => { const [x, y] = at(days[days.length - 1]); b._x = x; b._y = y; place(b); });
-    for (;;) { await whenSeen(setup); await hover(b, 2400); await wait(1200); }
+    for (;;) {                               // every time the section comes back on screen, the move-in starts again
+      await whenSeen(setup);
+      await wait(700);
+      b._x = -50; b._y = at(days[0])[1]; b._f = 1; place(b);
+      for (const d of days) { if (!visible.get(setup)) break; const [x, y] = at(d); await fly(b, x, y, 1300, 50); await hover(b, 700); }
+      while (visible.get(setup)) { await hover(b, 2400); await wait(1200); }
+    }
   })();
 
   /* calculator: the bee gathers each number and carries it to the honey you lose (the sum);
