@@ -65,9 +65,13 @@
     for (;;) {
       await whenSeen(win);
       const L = layer.getBoundingClientRect();
-      const stops = ['.bk-ig .d-msg:last-child', '.bk-ev--new', '.bk-note--new'].map(s => win.querySelector(s)).filter(el => {
+      const stops = ['.bk-ig .d-msg:last-child', '.bk-ev--new', '.bk-note--new'].map(s => win.querySelector(s)).map(el => {
+        // a stop the window's frame cuts off: the bee goes to its pane's heading instead
+        if (el && el.getBoundingClientRect().top > L.bottom - 40) el = el.closest('.bk-pane')?.querySelector('.bk-head');
+        return el;
+      }).filter(el => {
         const r = el && el.getBoundingClientRect();
-        return r && r.width > 0 && r.left >= L.left - 4 && r.right <= L.right + 4 && r.bottom <= L.bottom;
+        return r && r.width > 0 && r.left >= L.left - 4 && r.right <= L.right + 4 && r.top < L.bottom - 20;
       });
       b._x = -50; b._y = L.height * 0.45; b._f = 1; place(b);
       for (const el of stops) {
