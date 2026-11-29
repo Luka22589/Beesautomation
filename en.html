@@ -47,6 +47,7 @@
 <link rel="stylesheet" href="assets/ui/integrations/fragment.css">
 <link rel="stylesheet" href="assets/ui/window/fragment.css">
 <link rel="stylesheet" href="assets/ui/calendar/fragment.css">
+<script>/* one screen height, read once: iPhone Chrome changes 100svh/lvh while its bars slide, which moved the page under the finger; read again only when the width changes (turning the phone) */(function(){var d=document.documentElement,w=-1;function s(){if(innerWidth===w)return;w=innerWidth;d.style.setProperty('--sh',innerHeight+'px')}s();addEventListener('resize',s)})()</script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>

@@ -207,3 +207,22 @@ img[src$="instagram.svg"]:not(.menu-card img) { filter: invert(1); }
 @media (max-width: 639px) { #pitanja .bk-side-vis { --p-h: 340px; } }
 /* English runs longer on a phone */
 @media (max-width: 639px) { html[lang="en"] #funkcije .panel { --p-h: 150px; } html[lang="en"] #pitanja .bk-side-vis { --p-h: 260px; } }
+
+/* ---------- a fixed screen height on phones and tablets (--sh, set once in the head): the sections never
+   grow while the browser bars slide, so the page stays put under the finger (iPhone Chrome) */
+@media (max-width: 1279px) {
+  :root {
+    --ly-screen: calc(var(--sh, 100svh) - var(--ly-nav));
+    --ly-fit: calc(var(--sh, 100svh) - var(--padt, 120px) - var(--padb, 72px) - var(--bar, 0px));
+    --ly-hero-h: calc(var(--sh, 100svh) - var(--nav, 72px) - var(--hgap, 48px) - var(--hpadb, 64px) - var(--bar, 0px));
+  }
+  .hero--centred .hero__window { min-height: clamp(220px, calc(var(--sh, 100svh) * .32), 340px); }
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing { min-height: calc(var(--h, 1) * var(--sh, 100svh)); }
+  main > :is(.hero, .section--hero) { height: var(--sh, 100svh); }
+}
+@media (max-width: 639px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing { min-height: calc(var(--hm, var(--h, 1)) * var(--sh, 100lvh)); }
+  main > :is(.hero, .section--hero) { min-height: var(--sh, 100svh); }
+}
