@@ -98,6 +98,37 @@
     for (;;) { await whenSeen(setup); await hover(b, 2400); await wait(1200); }
   })();
 
+  /* calculator: the bee gathers each number and carries it to the honey you lose (the sum);
+     when a number changes, it fetches that one again */
+  const calc = document.getElementById('gubitak');
+  const sum = document.getElementById('c-sum');
+  const fields = ['c-missed', 'c-share', 'c-price', 'c-days'].map(id => document.getElementById(id)).filter(Boolean);
+  if (calc && sum && fields.length) (async () => {
+    const layer = layerIn(calc), b = bee(layer);
+    const onField = el => { const p = rel(layer, el.getBoundingClientRect()); return [p.x + p.w - 22, p.y - 6]; };
+    const onSum = () => { const p = rel(layer, textEnd(sum)); return [p.x + p.w + 4, p.y + 4]; };
+    let busy = false, next = null;
+    const deliver = async from => {
+      if (busy) { next = from; return; }
+      busy = true;
+      for (let el = from; el; el = next, next = null) {
+        b._bob.play(); b._wing.updatePlaybackRate(1);
+        let [x, y] = onField(el); await fly(b, x, y, 650, 20); await hover(b, 350);
+        [x, y] = onSum(); await fly(b, x, y, 900, 40);
+        b._bob.pause(); b._wing.updatePlaybackRate(0.12);   // resting on the honey
+      }
+      busy = false;
+    };
+    await whenSeen(calc);
+    await wait(900);
+    b._x = -50; b._y = onField(fields[0])[1]; place(b);
+    for (const f of fields) { const [x, y] = onField(f); await fly(b, x, y, 750, 26); await hover(b, 250); }
+    const [sx, sy] = onSum(); await fly(b, sx, sy, 1000, 50);
+    b._bob.pause(); b._wing.updatePlaybackRate(0.12);
+    fields.forEach(f => f.addEventListener('input', () => deliver(f)));
+    addEventListener('resize', () => { if (!busy) { [b._x, b._y] = onSum(); place(b); } });
+  })();
+
   /* close: over the line, down onto its full stop */
   const line = document.querySelector('.close__word--line');
   const closing = line && line.closest('footer');
