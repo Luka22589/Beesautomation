@@ -15,7 +15,11 @@
   const W = 34, H = 27;
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const visible = new WeakMap();
-  const io = new IntersectionObserver(es => es.forEach(e => visible.set(e.target, e.isIntersecting)));
+  const entries = new WeakMap();           // how many times each section has come on screen
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !visible.get(e.target)) entries.set(e.target, (entries.get(e.target) || 0) + 1);
+    visible.set(e.target, e.isIntersecting);
+  }));
   const whenSeen = async el => { while (!visible.get(el) || document.hidden) await wait(400); };
 
   function layerIn(host) {
@@ -93,10 +97,11 @@
     addEventListener('resize', () => { const [x, y] = at(days[days.length - 1]); b._x = x; b._y = y; place(b); });
     for (;;) {                               // every time the section comes back on screen, the move-in starts again
       await whenSeen(setup);
+      const n = entries.get(setup), same = () => entries.get(setup) === n && visible.get(setup);
       await wait(700);
       b._x = -50; b._y = at(days[0])[1]; b._f = 1; place(b);
-      for (const d of days) { if (!visible.get(setup)) break; const [x, y] = at(d); await fly(b, x, y, 1300, 50); await hover(b, 700); }
-      while (visible.get(setup)) { await hover(b, 2400); await wait(1200); }
+      for (const d of days) { if (!same()) break; const [x, y] = at(d); await fly(b, x, y, 1300, 50); await hover(b, 700); }
+      while (same()) await hover(b, 800);
     }
   })();
 
