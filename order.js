@@ -2,7 +2,7 @@
    "Send" posts the order to the Google Apps Script web app (it writes the Google Sheet and emails the owner).
    With no address set yet, or when the post fails, WhatsApp opens with the order already written. */
 (() => {
-  const ENDPOINT = '';   // the Apps Script web app URL (https://script.google.com/macros/s/.../exec)
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxP92jJ8LCnP9KTQS0_w1zr1a_uqxY1AFRXvhEYWovruDw7bppOrk5nSOc1rciWCNs9/exec';   // the Apps Script web app URL (https://script.google.com/macros/s/.../exec)
   const WHATSAPP = '381638435456';
   const dlg = document.getElementById('narudzbina');
   if (!dlg || !dlg.showModal) return;
