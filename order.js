@@ -45,7 +45,7 @@
     const a = e.target.closest('[data-order]');
     if (!a) return;
     e.preventDefault();
-    open(a.dataset.order === 'team' ? 'Pro Team' : 'Pro Solo');
+    open(a.dataset.order === 'team' ? 'Pro Team' : a.dataset.order === 'solo' ? 'Pro Solo' : '');
   });
 
   const whatsapp = d => {
